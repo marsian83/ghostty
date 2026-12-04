@@ -723,11 +723,15 @@ pub const Window = extern struct {
         // Remainder uses the config
         const config = if (priv.config) |v| v.get() else return;
 
-        // Only add a solid background if we're opaque, either through the
-        // window override action, or by the configured background opacity.
+        // Only add a solid background if we're opaque: through the window
+        // override action, by the configured background opacity, or because
+        // we're fullscreen, where (as on macOS) the desktop showing through
+        // isn't generally desirable.
         self.toggleCssClass(
             "background",
-            priv.background_opaque or config.@"background-opacity" >= 1,
+            priv.background_opaque or
+                config.@"background-opacity" >= 1 or
+                self.isFullscreen(),
         );
 
         // Move the tab bar to the proper location.

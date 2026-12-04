@@ -1003,9 +1003,9 @@ palette: Palette = .{},
 /// 1 is fully opaque and a value of 0 is fully transparent. A value less than 0
 /// or greater than 1 will be clamped to the nearest valid value.
 ///
-/// On macOS, background opacity is disabled when the terminal enters native
-/// fullscreen. This is because the background becomes gray and it can cause
-/// widgets to show through which isn't generally desirable.
+/// The window is drawn opaque while it is fullscreen (on macOS, native
+/// fullscreen only), since the desktop or a gray backdrop showing through
+/// isn't generally desirable.
 ///
 /// On macOS, changing this configuration requires restarting Ghostty completely.
 @"background-opacity": f64 = 1.0,

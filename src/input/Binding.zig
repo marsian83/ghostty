@@ -896,6 +896,8 @@ pub const Action = union(enum) {
     ///
     /// When `background-opacity` is less than 1, this action will either make
     /// the window transparent or not depending on its current transparency state.
+    ///
+    /// A fullscreen window is always opaque, whatever this toggle's state.
     toggle_background_opacity,
 
     /// Check for updates.
